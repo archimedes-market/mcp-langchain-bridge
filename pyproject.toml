@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-langchain-bridge"
+version = "0.1.0"
+description = "Expose any LangChain tool as an MCP server"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Archimedes Market" }]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "mcp[cli]>=1.23.0",
+  "langchain-core>=0.3.0",
+  "pydantic>=2.7.0",
+  "typer>=0.12.0",
+  "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2.0", "ruff>=0.4.0", "mypy>=1.10.0"]
+
+[project.scripts]
+mcp-langchain-bridge = "mcp_langchain_bridge.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_langchain_bridge"]
